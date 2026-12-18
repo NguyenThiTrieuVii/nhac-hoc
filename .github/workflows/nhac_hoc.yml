@@ -1,0 +1,22 @@
+# Mỗi giờ (phút thứ 5) chạy gui_nhac_hoc.js để gửi thông báo nhắc học.
+# Cũng chạy tay được: tab Actions > Nhắc học > Run workflow.
+name: Nhắc học
+
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node gui_nhac_hoc.js
+        env:
+          KHOA_FIREBASE: ${{ secrets.KHOA_FIREBASE }}
