@@ -1,16 +1,18 @@
-# Mỗi giờ (phút thứ 5) chạy gui_nhac_hoc.js để gửi thông báo nhắc học.
-# Cũng chạy tay được: tab Actions > Nhắc học > Run workflow.
+# GitHub tự khởi động gui_nhac_hoc.js 30 phút một lần (phút 10 và 40 mỗi giờ), không ai phải bấm.
+# Mỗi lượt canh giờ cho 45 phút tới và gửi đúng phút hẹn, nên một lượt chạy tới khoảng 45 phút.
+# Repo cần để Public (Actions không giới hạn phút). Chạy tay (Actions > Nhắc học > Run workflow)
+# chỉ để thử khi mới cài.
 name: Nhắc học
 
 on:
   schedule:
-    - cron: '5 * * * *'
+    - cron: '10,40 * * * *'
   workflow_dispatch:
 
 jobs:
   gui:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
