@@ -1,0 +1,8 @@
+{
+  "name": "nhac-hoc",
+  "private": true,
+  "description": "Gửi thông báo nhắc học mỗi giờ cho app Học Tiếng Anh",
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
